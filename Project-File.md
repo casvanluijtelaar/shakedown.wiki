@@ -6,7 +6,7 @@ A project is a folder that holds a `shakedown.toml`. It names the game, the mods
 
 ```toml
 game = 'C:\Program Files (x86)\Steam\steamapps\common\Arma 3'
-checks = "checks"
+tests = "tests"
 base_port = 2402
 
 [mods.cba]
@@ -41,7 +41,7 @@ A project with no mod at all declares `mods = []` in its setup and no `[mods.*]`
 | Key | Needed | Default | Meaning |
 |---|---|---|---|
 | `game` | yes | - | The Arma 3 folder, the one that holds `arma3_x64.exe`. |
-| `checks` | no | `"checks"` | The folder of the check files ([[Writing Checks]]). |
+| `tests` | no | `"tests"` | The folder of the check files ([[Writing Checks]]). |
 | `base_port` | no | `2402` | A dedicated server's game port, 1024 to 65530. It and the next four ports must be free. |
 
 ## Mods: `[mods.<name>]`
@@ -84,8 +84,8 @@ On the test machine a dedicated start of a server, two clients and a headless cl
 
 Anywhere. Two common layouts:
 
-- In its own folder of the mod's repository, such as `acceptance\shakedown\`, with `checks\` beside `shakedown.toml`, and mod paths that climb up to the repository's build.
-- At the repository root, with `checks = "tests/checks"` or similar.
+- In its own folder of the mod's repository, such as `acceptance\shakedown\`, with `tests\` beside `shakedown.toml`, and mod paths that climb up to the repository's build.
+- At the repository root, with `tests\` beside `shakedown.toml`, or `tests = "acceptance/tests"` or similar for another folder.
 
 If an AI agent will drive Shakedown, put a `.mcp.json` beside `shakedown.toml` ([[Agent Tools]]).
 
@@ -95,6 +95,12 @@ An unknown key, a missing key, a value of the wrong type or out of range, or a s
 
 ```
 shakedown.toml, line 12: setups.sp.start_timeout must be a whole number from 30 to 1800, got 5.
+```
+
+The folder of the check files is the key `tests`. A file that names it with `checks` is refused the same way, as an unknown key:
+
+```
+shakedown.toml, line 2: unknown field `checks`, expected one of `game`, `tests`, `base_port`, `mods`, `setups`. Fix the key as contract/cli.md describes the project file.
 ```
 
 A setup name the file does not declare, such as `--setup nosuch`, is refused with the setups it does declare. Through the [[Agent Tools]], the first is `config-error` and the second `unknown-setup`.

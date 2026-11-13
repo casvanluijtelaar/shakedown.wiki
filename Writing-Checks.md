@@ -1,6 +1,6 @@
 # Writing Checks
 
-A check is one `.sqf` file under the project's checks folder. It is plain SQF: no build step, no `#include`, no macro, no other language. This page covers the file, its header and its body; the [[Check API]] lists every function a check can call.
+A check is one `.sqf` file under the project's tests folder (`tests` in `shakedown.toml`, default `tests`). It is plain SQF: no build step, no `#include`, no macro, no other language. This page covers the file, its header and its body; the [[Check API]] lists every function a check can call.
 
 ## A first check
 
@@ -24,7 +24,7 @@ private _answer = ["ask p1 for a value", {
 
 ## The check id
 
-The check id is the file's path under the checks folder, with `/` as separator and without `.sqf`: `checks/rope/US-012-hook.sqf` is `rope/US-012-hook`. You select checks by id or by tag when you run them ([[Running Checks]]).
+The check id is the file's path under the tests folder, with `/` as separator and without `.sqf`: `tests/rope/US-012-hook.sqf` is `rope/US-012-hook`. You select checks by id or by tag when you run them ([[Running Checks]]).
 
 ## The header
 

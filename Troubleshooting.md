@@ -44,6 +44,16 @@ A start refused for a missing precondition still starts the runner, which stays 
 
 A dedicated server uses `base_port` (default 2402) and the next four ports, and the start refuses when one is held. Another game or server on the machine, or a server left by a session that did not stop, holds them. Check `shakedown status` for a session still up and stop it with `shakedown session stop`. Otherwise give the project another `base_port`, from 1024 to 65530. A singleplayer setup uses no server port.
 
+## The project file is refused
+
+A command that reads `shakedown.toml` refuses a file with a mistake, exit code 3, naming the key and its line ([[Project File]]). The folder of the check files is the key `tests`, default `tests`. A file that names it with `checks` is refused:
+
+```
+shakedown.toml, line 2: unknown field `checks`, expected one of `game`, `tests`, `base_port`, `mods`, `setups`. Fix the key as contract/cli.md describes the project file.
+```
+
+Write `tests = "<folder>"` instead, or drop the key and keep the check files in `tests\` beside `shakedown.toml`. Through the [[Agent Tools]] the same refusal is `config-error`.
+
 ## A broken session
 
 `status` shows the session `broken` with a `reason`: a machine was lost, a reset failed, or a reload failed. Every check run on it ends `invalid` / `session-broken`, `run` is refused with exit 4, and `reset` is refused.

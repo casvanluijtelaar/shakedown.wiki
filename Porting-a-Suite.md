@@ -43,7 +43,7 @@ sleep 5;
 if (damage player < 0.1) then { diag_log "TEST PASS unhurt" } else { diag_log "TEST FAIL unhurt" };
 ```
 
-As a Shakedown check, `checks\US-012-unhurt.sqf`:
+As a Shakedown check, `tests\US-012-unhurt.sqf`:
 
 ```sqf
 // @check US-012 A player who uses the crate is unhurt

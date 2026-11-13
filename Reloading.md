@@ -43,11 +43,11 @@ A mod with no `rebuild` is still reloaded: the processes stop and start, and rea
 
 ```
 shakedown reload                        # what changed under the watched folders since the session was last ready
-shakedown reload checks\crate\open.sqf  # the files named, relative to the current folder
+shakedown reload tests\crate\open.sqf   # the files named, relative to the current folder
 shakedown reload --json
 ```
 
-Changed files are found by content: a file with new content, a new file and a deleted file. A file named on the command line is classified whether it changed or not, which is how you ask for a game restart without a change: name a `config.cpp`. A file outside every watched folder and the checks folder is refused, exit 3, naming the watched folders.
+Changed files are found by content: a file with new content, a new file and a deleted file. A file named on the command line is classified whether it changed or not, which is how you ask for a game restart without a change: name a `config.cpp`. A file outside every watched folder and the tests folder is refused, exit 3, naming the watched folders.
 
 - **`none`** is applied at once: nothing in the game changes, and the next run reads the checks from disk.
 - **`game-restart`** stops every process of the session, runs each setup mod's `rebuild` in the order of the setup's mods, and starts the processes again in the same session folder, each machine a new start with its start number one higher and its own profile folder (`machines\<name>-<start>`). Every machine captures a new baseline, and the runner takes a new snapshot of the watched files.
